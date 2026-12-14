@@ -1,3 +1,15 @@
+/* =========================================
+   1. RESET E VARIÁVEIS
+   ========================================= */
+:root {
+    --cor-primaria: #ff9b6c;
+    --cor-destaque: #ff725e;
+    --cor-hover: #fe503a;
+    --cor-texto: #263138;
+    --cor-fundo-claro: #ffffff;
+    --cor-fundo-rodape: rgba(255, 152, 108, 0.25);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,15 +18,63 @@
 }
 
 body {
-    color: #263138;
-    width: 100%;
+    color: var(--cor-texto);
     font-size: 18px;
     padding-top: 70px;
-
 }
 
+/* =========================================
+   2. TIPOGRAFIA E COMPONENTES GLOBAIS
+   ========================================= */
+h1, h2 {
+    font-weight: 600;
+    font-size: 40px;
+    margin-bottom: 32px;
+}
+.link-trasnparente{
+    background-color: transparent;
+    color: var(--cor-hover);
+
+}
+.paragrafo {
+    line-height: 150%;
+    margin-bottom: 64px;
+}
+
+.img-secoes {
+    width: 100%;
+    max-width: 700px;
+    margin-left: 100px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 16px 32px;
+    margin: 0 16px 16px 0;
+    transition: opacity 0.3s;
+}
+
+.botao:hover {
+    opacity: 0.9;
+}
+
+.botao-transparente {
+    background-color: transparent;
+    color: var(--cor-destaque);
+    padding: 16px 32px;
+    text-underline-offset: 4px;
+}
+
+/* =========================================
+   3. CABEÇALHO E MENU
+   ========================================= */
 .menu {
-    background-color: #ff9b6c;
+    background-color: var(--cor-primaria);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -23,7 +83,7 @@ body {
     left: 0;
     z-index: 10;
     padding: 24px 80px;
-    width: 100vw;
+    width: 100%;
 }
 
 .nav-menu ul {
@@ -36,146 +96,227 @@ body {
     text-decoration: none;
     color: white;
     font-weight: 600;
-    transition: all 0.3s;
+    transition: color 0.3s;
 }
 
-.nav-menu a:hover{
+.nav-menu a:hover {
     color: #fc3b21;
 }
 
-#conteiner-principal{
-    display: flex;
-    flex-direction: column;
-    max-width: 1600px;
-    margin: 0 auto;
+/* =========================================
+   4. SEÇÕES PRINCIPAIS
+   ========================================= */
+#inicio,
+#clinica,
+#farmacia,
+#contato,
+#duvidas {
+    min-height: 100vh;
+    padding: 100px 80px;
 }
 
-#inicio{
-    min-height: 100vh;
+/* --- Início --- */
+#inicio {
     position: relative;
-    padding: 80px;
+    padding-top: 80px;
+    padding-bottom: 80px;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 32px;
 }
-#inicio::before{
+
+#inicio a {
+    font-size: 23px;
+}
+
+#inicio p {
+    font-size: 20px;
+    max-width: 850px;
+}
+
+#inicio::before {
     content: "";
     position: absolute;
     bottom: -10px;
-    width: 100vw;
-    height: 300px;
-    background-image: url('../img/shape.svg');
-    background-repeat: no-repeat ;
-    background-size: cover;
-    background-position: bottom center;
-    z-index: -10;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.img-secoes{
+    left: 0;
     width: 100%;
-    max-width: 600px;
-}
-h1, h2{
-    font-weight: 600;
-    font-size: 40px;
-    margin-bottom: 32px;
-}
-.paragrafo{
-    line-height: 150%;
-    margin-bottom: 64px;
-}
-.botao{
-    background-color: #ff9a6c;
-    text-decoration: none;
-    border-radius: 10px;
-    color: white;
-    padding: 16px 32px;
-    font-weight: 600;
-    margin: 0 16px 16px 0;
-}
-.botao-transparente{
-    background-color: transparent;
-    color: #ff725e;
-    padding: 16px 32px;
-    text-underline-offset: 4px;
-
-}
-#clinica{
-    background-color: red;
-    height: 100vh;
-    padding: 100px 80px;
-}
-#farmacia{
-    background-color: yellow;
-    height: 100vh;
-    padding: 100px 80px;
-}
-#contato{
-    background-color: grey;
-    height: 100vh;
-    padding: 100px 80px;
-}
-#duvidas{
-    background-color: blue;
-    height: 100vh;
-    padding: 100px 80px;
+    height: 350px;
+    background: url('../img/shape.svg') no-repeat bottom center / 100% 100%;
+    z-index: -10;
 }
 
+/* --- Clínica --- */
+#clinica {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    background-color: var(--cor-fundo-claro);
+}
+
+.clinica-texto h2 {
+    font-size: 45px;
+}
+
+.clinica-texto p {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.clinica-texto ul {
+    margin-bottom: 70px;
+}
+
+.clinica-texto li {
+    font-size: 20px;
+    margin: 15px 15px 15px 32px;
+}
+
+.clinica-texto a {
+    font-size: 25px;
+    margin-left: -15px;
+}
+
+/* --- Farmácia --- */
+#farmacia {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-fundo-claro);
+}
+
+#farmacia img {
+    margin-bottom: 60px;
+}
+
+#farmacia p {
+    max-width: 1100px;
+    font-size: 23px;
+    text-align: center;
+}
+
+/* --- Contato e Dúvidas (Placeholder) --- */
+#contato {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cor-fundo-claro);
+}
+
+#duvidas {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+    padding: 80px;
+    background-color: var(--cor-fundo-claro);
+}
+
+.caixa-pergunta{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border: 1px solid var(--cor-destaque);
+    border-radius: 8px;
+    padding: 24px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.caixa-pergunta h3{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.caixa-pergunta img{
+    flex-shrink: 0;
+    transition: all 0.3s ease-in-out;
+}
+.duvida[open] .caixa-pergunta img{
+    transform: rotate(180deg);
+}
+.duvida .paragrafo{
+    margin: 0;
+    height: auto;
+}
+
+.duvida .resposta{
+    border-right: 1px solid var(--cor-destaque);
+    border-bottom: 1px solid var(--cor-destaque);
+    border-left: 1px solid var(--cor-destaque);
+    border-radius: 0 0 8px 8px;
+    margin-top: -6px;
+    padding: 24px 16px 16px 16px;
+}
+
+#duvidas div{
+    flex: 1;
+    width: 100%;
+}
+.duvida{
+    width: 100%;
+    margin-bottom: 16px;
+}
+/* =========================================
+   5. RODAPÉ E COPYRIGHT
+   ========================================= */
 #rodape {
-    background-color: rgba(255, 152, 108, 0.25);
+    background-color: var(--cor-fundo-rodape);
     padding: 64px 80px;
     display: flex;
     justify-content: space-between;
-    gap: 40px;
     flex-wrap: wrap;
+    gap: 40px;
 }
 
-#rodape img {
+#rodape img,
+#rodape .links-secoes,
+#rodape strong {
+    display: block;
     margin-bottom: 16px;
 }
 
 #rodape .links-secoes,
 #rodape strong {
-    display: block;
     font-weight: 600;
-    margin-bottom: 16px;
 }
 
 #rodape .nav-menu {
     list-style: none;
 }
 
-#rodape .nav-menu li {
+#rodape .nav-menu li,
+#rodape p {
     margin-top: 12px;
 }
 
 #rodape .nav-menu a,
 #rodape p {
-    color: #263138;
+    color: var(--cor-texto);
     text-decoration: none;
-    margin-top: 12px;
     line-height: 1.5;
 }
 
-#rodape .nav-menu a:hover {
-    color: #fe503a;
-    text-decoration: underline;
-}
-
 #rodape p a {
-    color: #fe503a;
+    color: var(--cor-hover);
     text-decoration: none;
     font-weight: 500;
 }
 
+#rodape .nav-menu a:hover,
 #rodape p a:hover {
+    color: var(--cor-hover);
     text-decoration: underline;
 }
 
-/* --- COPYRIGHT --- */
 #copyright {
-    background-color: #263138;
+    background-color: var(--cor-texto);
     color: white;
     padding: 24px 80px;
     display: flex;
@@ -186,7 +327,7 @@ h1, h2{
 }
 
 #copyright a {
-    color: #ff9b6c;
+    color: var(--cor-primaria);
     text-decoration: none;
     padding: 0 10px;
 }
